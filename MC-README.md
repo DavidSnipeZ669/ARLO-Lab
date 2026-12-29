@@ -1,0 +1,18 @@
+# ARLO Minecraft shadow learner
+
+Run MC-Shadow.cmd when you want observation enabled. Ctrl+C stops and flushes the last usable segment. No service, startup entry, actuator, game launch or model promotion. In PowerShell from F:\ARLO-Lab use
+
+    python -B mc_learn.py watch
+    python -B mc_learn.py watch --title "Project Infinity"
+    python -B mc_learn.py check
+    python -B mc_world.py evaluate
+
+Only use the alternate title if your Java game's actual title lacks Minecraft. Foreground Java window, GLFW30 or LWJGL class and title substring are required. A minimized, covered at sampled points, unfocused or invalid window cuts the sequence. Windows desktop capture can include overlays, menus and visible chat. Raw input is filtered to movement, interactions, slots and mouse, including if typed in a game menu. Stop before sensitive activity. Raw counts and the old recorder's requested turn deltas can have different scales. No hidden state or Minecraft files. The optional M1A Font helper accepts supplied PNG bytes only. The runner uses the M1A Frame and native-resolution hotbar highlight reader without OCR.
+
+mc_buffer stores compressed 64x36 RGB, monotonic milliseconds, hotbar indices, sampled key masks as individual columns, mouse deltas and wheel, model scores and delayed observed outcomes. For frames i and i+1, actions[i] is the input interval ending at i+1. Labels require i+2 and last interval is context only. slot_verified is 1 for a changed number-key selection confirmed on two frames, 0 for a visible miss, -1 when unscorable. Oldest shards rotate before writing at 2,000,000,000 bytes. Base mc_tiny.pt stays immutable. Updates go to mc_shadow.pt with optimizer state and exact-logit reload checks. Rename that file while stopped to start again from base.
+
+CPU only. Capture slows under contention. Updates use three successive 3-second samples with CPU <=70%, dedicated usage <=9817 MiB, >=6 GiB available RAM, and >=30 GB C and 20.1 GB F free. Missing GPU counters suspend updates. Below 3 GiB RAM or disk floors capture pauses. One batch per eligible 66-frame segment, scored before learning. Paused segments are retained without automatic backfill. No learning when unfocused. Model inputs are the previous frame and measured interval controls. This is retrospective action-conditioned shadow scoring, not a live controller.
+
+mc_sources.json identifies the 48 training and 12 later held-out NXR2 recording segments. Recorder rotates files, so splits are by recording, not guaranteed distinct worlds. No MP4, quest notes, hidden game metadata or artificial actions were used for learning. mc_eval.pt holds the fixed evaluation tensors. mc_world.py train refuses to overwrite the existing base. The 253045-parameter CNN/GRU predicts binary event probabilities from 8-step sequences. mc_results.json gives per-event Brier scores (lower is better), positives and confusion counts at 0.5. Shuffling permutes entire action vectors. Persistence assumes an unchanged image and stall when movement is requested.
+
+Motion is visible central-region change. Stall means little change during movement input, not a confirmed physical obstruction. Target and HUD are crop changes, not semantic identifications. Held-new-view progress requires the center to visibly change, stay different from the initial view and settle on the following frame. It does not verify a quest, inventory gain or block placement. At threshold 0.5 this checkpoint detected 196/377 motion events, 9/239 HUD changes and no positive stalls, target changes or held-view progress. Keep it in shadow mode. Offline replay, restore, rotation and governor logic tested. Live attachment and input synchronization require a future foreground play session.

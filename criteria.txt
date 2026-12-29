@@ -1,0 +1,1 @@
+Before evaluation, require model exact next-position accuracy >90%, 5-step open-loop >75%, both above persistence and shuffled controls. Require model completion >=80% and greater than random on the same 60 seeds within 24 steps, no false success. No test trajectories in training.
